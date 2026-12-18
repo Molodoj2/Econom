@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Економ — симулятор корпорації</title>
+<meta name="claude:search" content="Браузерний економічний симулятор українською: ви керуєте корпорацією, будуєте ферми, шахти, заводи й фабрики, торгуєте на ринку з цінами за попитом і пропозицією та змагаєтесь із трьома ботами-конкурентами. Реальний час із паузою і прискоренням, графіки цін, кредити, випадкові економічні події. Схоже на tycoon-ігри та менеджери виробничих ланцюжків у стилі ділової газети.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="band top">
+  <div class="wrap">
+    <div class="mast">
+      <span class="tab">Економ</span>
+      <span id="date" class="date">1 січня, рік 1</span>
+    </div>
+    <h1 id="title">Ваша корпорація</h1>
+    <div class="bar">
+      <div class="stats">
+        <div><span>Гроші</span><b id="cash">—</b></div>
+        <div><span>Чиста вартість</span><b id="worth">—</b></div>
+        <div><span>Кредит</span><b id="loan">—</b></div>
+        <div><span>Прибуток за день</span><b id="pday">—</b></div>
+      </div>
+      <div class="speed" role="group" aria-label="Швидкість гри">
+        <button id="sp0" data-sp="0">Пауза</button>
+        <button id="sp1" data-sp="1">1×</button>
+        <button id="sp2" data-sp="2">3×</button>
+        <button id="sp3" data-sp="3">10×</button>
+        <button id="sp4" data-sp="4">30×</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="band race">
+  <div class="wrap">
+    <h2>Перегони до 1 000 000 ₴</h2>
+    <p class="note">Хто першим досягне чистої вартості в мільйон, той виграє. Чиста вартість — це гроші, склад і будівлі мінус кредит.</p>
+    <div id="track" class="track"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap grid2 mk">
+    <div>
+      <h2>Ринок</h2>
+      <p class="note">Ціна падає, коли товару на ринку багато, і росте, коли мало. Кожна ваша угода теж рухає ціну. Натисніть на товар, щоб побачити графік.</p>
+      <div class="scroll">
+        <table id="mkt" class="mkt">
+          <thead><tr><th>Товар</th><th class="n">Ціна</th><th class="n">За 30 днів</th><th class="n">У вас</th><th>Купити / продати</th><th>Авто-<br>продаж</th><th>Авто-<br>закупівля</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="panel">
+      <h3 id="chartTitle">Ціна: Зерно</h3>
+      <svg id="pchart" class="chart" role="img" aria-label="Графік ціни"></svg>
+      <p class="note small">Пунктир — базова ціна. Останні 365 днів.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2>Ваші підприємства</h2>
+    <div id="owned" class="cards"></div>
+    <h2 class="mt">Побудувати</h2>
+    <p class="note">Прибуток розраховано на день за поточними цінами ринку, без урахування власної сировини. Купуючи сировину у себе ж, ви заробляєте більше.</p>
+    <div id="build" class="cards"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap grid2">
+    <div>
+      <h2>Конкуренти</h2>
+      <svg id="wchart" class="chart" role="img" aria-label="Чиста вартість компаній"></svg>
+      <div class="scroll">
+        <table id="rivals" class="stack">
+          <thead><tr><th>Компанія</th><th class="n">Чиста вартість</th><th class="n">Гроші</th><th class="n">Будівлі</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h2>Банк</h2>
+      <div class="panel bank">
+        <p>Кредит: <b id="bLoan">0 ₴</b> з ліміту <b id="bLimit">—</b></p>
+        <p class="note small">Ставка 0,05% на день (близько 18% на рік). Ліміт — половина чистої вартості, але не менше 20 000 ₴.</p>
+        <div class="row">
+          <button id="takeLoan">Взяти 10 000 ₴</button>
+          <button id="payLoan" class="ghost">Погасити 10 000 ₴</button>
+        </div>
+      </div>
+      <h2 class="mt">Новини</h2>
+      <ol id="news" class="news"></ol>
+      <div class="row mt">
+        <button id="save" class="ghost">Зберегти</button>
+        <button id="reset" class="ghost">Нова гра</button>
+      </div>
+      <p id="saved" class="note small"></p>
+    </div>
+  </div>
+</section>
+
+<div id="modal" class="modal" hidden>
+  <div class="box">
+    <h2 id="mTitle"></h2>
+    <p id="mText"></p>
+    <div class="row">
+      <button id="mOk">Грати далі</button>
+      <button id="mNew" class="ghost">Нова гра</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/engine.js"></script>
+<script src="js/ui.js"></script>
+</body>
+</html>
